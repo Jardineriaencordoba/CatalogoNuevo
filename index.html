@@ -1,0 +1,85 @@
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Jardinería en Córdoba</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Figtree:wght@400;500;600;700&display=swap">
+<style>
+:root{--bg:oklch(.975 .018 105);--fg:oklch(.25 .05 150);--card:oklch(.995 .008 105);--pri:oklch(.36 .085 152);--pf:oklch(.98 .02 110);--sec:oklch(.93 .045 118);--mut:oklch(.46 .04 145);--bor:oklch(.88 .035 120);--lime:oklch(.87 .17 125);--terra:oklch(.55 .13 45);color-scheme:light}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 Figtree,system-ui,sans-serif}
+h1,h2,h3,.d{font-family:'Bricolage Grotesque',Figtree,sans-serif;line-height:1.05;margin:0}
+.w{max-width:1150px;margin:auto;padding-inline:16px}
+header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--bor)}
+header .w{display:flex;flex-wrap:wrap;align-items:center;gap:4px 16px;padding-block:10px}
+header .d{font-size:18px;margin-right:auto}
+nav{display:flex;gap:14px;font-size:14px;font-weight:600}nav a{color:inherit;text-decoration:none}
+@media(max-width:700px){nav{order:3;width:100%;padding-block:4px}}
+button,.btn{font:inherit;font-weight:700;cursor:pointer;border:1px solid var(--pri);background:var(--pri);color:var(--pf);border-radius:99px;padding:10px 20px;text-decoration:none;display:inline-block;text-align:center}
+.alt{background:var(--card);color:var(--pri)}
+.n{background:var(--lime);color:var(--fg);border-radius:99px;padding:0 8px;margin-left:6px}
+section{padding-block:56px;scroll-margin-top:90px}
+h1{font-size:clamp(44px,8vw,76px);max-width:11ch;font-weight:800}h1 span{box-shadow:inset 0 -.28em var(--lime)}
+h2{font-size:clamp(32px,5vw,48px)}
+.mut{color:var(--mut)}.row{display:flex;flex-wrap:wrap;gap:10px}
+.grid{list-style:none;padding:0;display:grid;gap:18px;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr))}
+.p{background:var(--bg);border:1px solid var(--bor);border-radius:24px;overflow:hidden;display:flex;flex-direction:column}
+.ph{aspect-ratio:4/3;display:grid;place-content:center;text-align:center;background:var(--sec);color:var(--mut);font-size:13px}.ph b{font-size:40px}
+.p>div:last-child{padding:18px;display:flex;flex-direction:column;gap:8px;flex:1}
+.cat{color:var(--terra);font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
+.p .row{margin-top:auto;align-items:center;justify-content:space-between}
+.q{display:flex;align-items:center;gap:6px;background:var(--sec);border-radius:99px;padding:4px;flex:none}.q button{width:34px;height:34px;padding:0}.q b{min-width:22px;text-align:center}
+dialog{border:0;border-radius:24px;padding:0;width:min(560px,calc(100% - 24px));max-height:85dvh;background:var(--card);color:var(--fg)}
+dialog::backdrop{background:rgb(0 30 10/.5)}
+.dh{position:sticky;top:0;background:var(--card);padding:16px 20px;display:flex;justify-content:space-between;gap:12px;align-items:center;border-bottom:1px solid var(--bor)}
+.db{padding:4px 20px 20px}
+.l{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--bor)}.l small{display:block;color:var(--mut)}
+summary{cursor:pointer;font-weight:700;padding:14px 0;border-bottom:1px solid var(--bor)}
+.dark{background:var(--pri);color:var(--pf)}.box{border-radius:24px;padding:28px;background:var(--sec)}.dark .box{background:rgb(255 255 255/.1)}
+footer{border-top:1px solid var(--bor);padding-block:28px}footer a{color:inherit}
+</style>
+<header><div class="w"><span class="d">Jardinería en Córdoba</span><nav><a href="#productos">Productos</a><a href="#como">Cómo comprar</a><a href="#servicios">Servicios</a></nav><button id="ver">Mi pedido<span class="n" id="n">0</span></button></div></header>
+<main>
+<section class="w"><h1>Todo para que tu jardín <span>crezca.</span></h1><p class="mut" style="max-width:55ch;font-size:18px">Sustratos, semillas, fertilizantes, macetas y plantas. Elegí lo que necesitás, armá tu pedido y envialo por WhatsApp: te respondemos con precio y disponibilidad.</p><div class="row"><a class="btn" href="#productos">Ver productos</a><a class="btn alt wa" target="_blank" rel="noreferrer">Consultar por WhatsApp</a></div></section>
+<section id="productos" style="background:var(--card)"><div class="w"><h2>Nuestros productos</h2><p class="mut">Sumá al pedido lo que te interesa y te pasamos el precio por WhatsApp.</p><div class="row" id="filtros"></div><ul class="grid" id="lista"></ul></div></section>
+<section id="como" class="dark"><div class="w"><h2>Cómo comprar</h2><ul class="grid"><li class="box"><h3>1. Elegí</h3><p>Sumá a tu pedido los productos que necesitás.</p></li><li class="box"><h3>2. Enviá</h3><p>Mandanos el pedido por WhatsApp con un toque.</p></li><li class="box"><h3>3. Coordinamos</h3><p>Te confirmamos precio, disponibilidad y la entrega.</p></li></ul></div></section>
+<section id="servicios"><div class="w grid"><div class="box"><h3>Mantenimiento de parques y jardines</h3><p>Además de los insumos, cuidamos tu parque o jardín para que esté siempre a punto.</p><a class="btn wa" target="_blank" rel="noreferrer">Consultar</a></div><div class="box"><h3>Asesoramiento profesional</h3><p>¿No sabés qué sustrato, semilla o maceta elegir? Escribinos y te ayudamos.</p><a class="btn wa" target="_blank" rel="noreferrer">Escribinos</a></div></div></section>
+</main>
+<footer><div class="w row"><b class="d">Jardinería en Córdoba</b><a href="https://www.instagram.com/jardineria_encordoba/" target="_blank" rel="noreferrer">@jardineria_encordoba</a><a class="wa" target="_blank" rel="noreferrer">WhatsApp</a></div></footer>
+<dialog id="dlg"><div class="dh"><h3 id="dt"></h3><button class="alt" id="x">Listo</button></div><div class="db" id="db"></div></dialog>
+<script>
+const P=[];
+const $=s=>document.querySelector(s), wa=t=>"https://wa.me/543517413445?text="+encodeURIComponent(t);
+let car={},cat="Todos",open=null;
+try{car=JSON.parse(localStorage.getItem("pedido"))||{}}catch{}
+function el(tag,props={},...kids){const e=Object.assign(document.createElement(tag),props);e.append(...kids.filter(k=>k!=null));return e}
+const key=(p,o)=>o?p.id+"::"+o.nombre:p.id;
+const lines=P.flatMap(p=>p.opciones?.length?p.opciones.map(o=>({k:key(p,o),n:`${p.nombre} (${o.nombre}${p.presentacion?", "+p.presentacion:""})`})):[{k:p.id,n:p.nombre}]);
+for(const k in car)if(!lines.some(l=>l.k===k))delete car[k];
+function change(k,d){car[k]=Math.max(0,(car[k]||0)+d);if(!car[k])delete car[k];try{localStorage.setItem("pedido",JSON.stringify(car))}catch{}render()}
+function qty(k,name){const b=(t,d,l)=>{const x=el("button",{textContent:t,onclick:()=>change(k,d)});x.setAttribute("aria-label",l+" "+name);return x};return el("div",{className:"q"},b("−",-1,"Quitar uno de"),el("b",{textContent:car[k]||0}),b("+",1,"Sumar uno de"))}
+const line=(k,n,det)=>el("div",{className:"l"},el("span",{},el("b",{textContent:n}),det?el("small",{textContent:det}):null),qty(k,n));
+const count=p=>lines.filter(l=>l.k===p.id||l.k.startsWith(p.id+"::")).reduce((s,l)=>s+(car[l.k]||0),0);
+const icon={Sustratos:"🪴",Semillas:"🌱",Fertilizantes:"🧪",Macetas:"🏺",Plantas:"🌿"};
+function render(){
+ $("#filtros").replaceChildren(...["Todos",...new Set(["Sustratos","Semillas","Fertilizantes","Macetas","Plantas"])].map(c=>el("button",{className:c===cat?"":"alt",textContent:c,onclick:()=>{cat=c;render()}})));
+ $("#lista").replaceChildren(...P.filter(p=>cat==="Todos"||p.categoria===cat).map(p=>{
+  const c=count(p),has=p.opciones?.length;
+  const action=has?el("button",{textContent:c?c+" en el pedido":"Elegir opciones",onclick:()=>show(p.id)}):c?qty(p.id,p.nombre):el("button",{textContent:"+ Agregar",onclick:()=>change(p.id,1)});
+  return el("li",{className:"p"},el("div",{className:"ph"},el("b",{textContent:icon[p.categoria]}),"Foto pendiente"),el("div",{},el("span",{className:"cat",textContent:p.categoria}),el("h3",{textContent:p.nombre}),el("span",{className:"mut",textContent:p.detalle}),el("div",{className:"row"},el("span",{className:"mut",textContent:"Precio a consultar"}),action)))}));
+ if(!$("#lista").children.length)$("#lista").append(el("li",{className:"mut",textContent:cat==="Todos"?"Todavía no hay productos cargados.":"Todavía no hay productos en "+cat+"."}));
+ const total=Object.values(car).reduce((a,b)=>a+b,0);$("#n").textContent=total;
+ const items=lines.filter(l=>car[l.k]).map(l=>`• ${car[l.k]} x ${l.n}`);
+ document.querySelectorAll(".wa").forEach(a=>a.href=wa("¡Hola Jardinería en Córdoba! Quiero hacer una consulta."));
+ if(open)fill(items);
+}
+function fill(items){
+ const body=$("#db"),openG=[...body.querySelectorAll("details[open]")].map(d=>d.dataset.g),top=$("#dlg").scrollTop;
+ if(open==="cart"){$("#dt").textContent="Mi pedido";
+  body.replaceChildren(...lines.filter(l=>car[l.k]).map(l=>line(l.k,l.n)),items.length?el("p",{},el("a",{className:"btn",target:"_blank",rel:"noreferrer",textContent:"Enviar pedido por WhatsApp",href:wa(["¡Hola Jardinería en Córdoba! Quiero hacer este pedido:","",...items,"","¿Me pasan precio y disponibilidad? ¡Gracias!"].join("\n"))})):el("p",{textContent:"Todavía no agregaste productos."}))}
+ else{const p=P.find(x=>x.id===open);$("#dt").textContent=p.nombre;
+  const row=o=>line(key(p,o),o.nombre,[o.detalle,o.descripcion].filter(Boolean).join(". "));
+  body.replaceChildren(...(p.grupos?p.grupos.map(g=>{const d=el("details",{open:openG.includes(g.nombre)},el("summary",{textContent:g.nombre}),...p.opciones.filter(o=>o.grupo===g.nombre).map(row));d.dataset.g=g.nombre;return d}):p.opciones.map(row)))}
+ $("#dlg").scrollTop=top;
+}
+function show(id){open=id;$("#db").replaceChildren();render();$("#dlg").showModal()}
+$("#ver").onclick=()=>show("cart");$("#x").onclick=()=>$("#dlg").close();$("#dlg").onclose=()=>open=null;
+render();
+</script>
